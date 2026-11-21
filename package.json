@@ -1,0 +1,29 @@
+{
+  "name": "eventbook",
+  "version": "1.0.0",
+  "description": "An event management and venue space reservation web platform for hospitality venues.",
+  "homepage": "https://github.com/ypylypiv14/EventBook#readme",
+  "bugs": {
+    "url": "https://github.com/ypylypiv14/EventBook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ypylypiv14/EventBook.git"
+  },
+  "license": "ISC",
+  "author": "ypylypiv14",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,9 +1,11 @@
 const express = require("express")
 const app = express()
-//require("dotenv").config()
+require("dotenv").config()
+
+app.use(express.json())
 
 const userRoutes = require("./server/routes/user")
-app.use("/users", userRoutes)
+const reservRoutes = require("./server/routes/reservation")
 
 app.use(function(req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");  
@@ -12,7 +14,9 @@ app.use(function(req, res, next) {
     next();
   });
 
-app.use(express.json())
+app.use("/users", userRoutes)
+app.use("/reservations", reservRoutes)
 
-const PORT = process.env.PORT || 3000
+
+const PORT = process.env.PORT || 3001
 app.listen(PORT, () => console.log(`Server listening on port ${PORT}`))

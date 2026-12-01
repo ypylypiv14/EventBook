@@ -9,7 +9,7 @@ reservForm.addEventListener('submit', reserv);
     let description = document.getElementById("description").value;
 
     const reserv_form = {
-        date: date,
+        reservationDate: date,
         description: description
     }
 

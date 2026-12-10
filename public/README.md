@@ -42,7 +42,8 @@ EventBook is a straightforward reservation and scheduling web platform designed 
  *  **Database tables import:** you can import all the tables into your database by using: mariadb -u root -p < db_related/schema.sql, this will create all tables (even the once that I are not in use) or you can skip it as models run it on the startup(only the used ones:USER and RESERVATION).
  *  **Finally, start your server:** npm run dev and visit http://localhost:3000.
 ## Future Work and Enhancements
- * For this part I only implemented the basics for two entities: USER and RESERVATION. Right now user only creates one reservation that containbs the date and description. In future, I would want to add the COORDINATOR interface, so it differs from CLIENT'S side. I would also want to implement the VENUE table that will have different places that can be booked. 
+ * For this part I only implemented the basics for two entities: USER and RESERVATION. Right now user only creates one reservation that containbs the date and description. In future, I would want to add the COORDINATOR interface, so it differs from CLIENT'S side. I would also want to implement the VENUE table that will have different places that can be booked.
+ * Messaging between customers and coordinator would really make it alive.
 
 
 

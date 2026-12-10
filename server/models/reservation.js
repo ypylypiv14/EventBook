@@ -1,3 +1,4 @@
+
 const con = require("./db_connect");
 
 async function createTable(){
@@ -11,7 +12,7 @@ async function createTable(){
     reservationDate DATE NOT NULL,
     description TEXT NOT NULL,
     timeCreated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT userFK FOREIGN KEY (userID) REFERENCES USER(userID),
+    CONSTRAINT userFK FOREIGN KEY (userID) REFERENCES USER(userID) ON DELETE CASCADE,
     CONSTRAINT eventFK FOREIGN KEY (eventID) REFERENCES EVENT(eventID),
     CONSTRAINT venueFK FOREIGN KEY (venueID) REFERENCES VENUE(venueID),
     CONSTRAINT coordinatorFK FOREIGN KEY (coordinatorID) REFERENCES USER(userID)
@@ -50,6 +51,31 @@ async function getAllReserv(){
     return await con.query(sql);
 }
 
+async function getReservationsByUser(userID) {
+    let sql = "SELECT reservationDate, description FROM RESERVATION WHERE userID = ? ORDER BY reservationDate ASC;";
+    return await con.query(sql, [userID]);
+}
+
+async function updateReservation(res) {
+    let checkSql = "SELECT * FROM RESERVATION WHERE userID = ? AND reservationDate = ?";
+    let rows = await con.query(checkSql, [res.userID, res.oldDate]);
+    if (!rows[0]) throw Error("No reservation found for you on that date!");
+
+    let updateSql = "UPDATE RESERVATION SET reservationDate = ?, description = ? WHERE userID = ? AND reservationDate = ?";
+    await con.query(updateSql, [res.newDate, res.description, res.userID, res.oldDate]);
+
+    return { success: "Reservation updated" };
+}
+
+async function deleteReservation(res) {
+    let checkSql = "SELECT * FROM RESERVATION WHERE userID = ? AND reservationDate = ?";
+    let rows = await con.query(checkSql, [res.userID, res.reservationDate]);
+    if (!rows[0]) throw Error("No reservation found for you on that date!");
+
+    let deleteSql = "DELETE FROM RESERVATION WHERE userID = ? AND reservationDate = ?";
+    await con.query(deleteSql, [res.userID, res.reservationDate]);
+}
+
 createTable()
 
-module.exports = {getAllReserv, create}
+module.exports = {getAllReserv, create, getReservationsByUser, updateReservation, deleteReservation}

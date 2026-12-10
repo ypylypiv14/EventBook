@@ -60,6 +60,29 @@ async function getAllUsers(){
     return await con.query(sql);
 }
 
+async function updatePassword(user) {
+    let sql = "SELECT * FROM USER WHERE userID = ?";
+    let rows = await con.query(sql, [user.userID]);
+    let cuser = rows[0];
+
+    if (!cuser) throw Error("User not found!");
+
+    let match = await bcrypt.compare(user.oldPassword, cuser.password);
+    if (!match) throw Error("Old password is incorrect!");
+
+    let hashedPassword = await bcrypt.hash(user.newPassword, 10);
+    let updateSql = "UPDATE USER SET password = ? WHERE userID = ?";
+    await con.query(updateSql, [hashedPassword, user.userID]);
+
+    rows = await con.query(sql, [user.userID]);
+    return rows[0];
+}
+
+async function deleteUser(userID) {
+    let sql = "DELETE FROM USER WHERE userID = ?";
+    await con.query(sql, [userID]);
+}
+
 createTable()
 
-module.exports = {getAllUsers, register, login}
+module.exports = {getAllUsers, register, login, updatePassword, deleteUser}

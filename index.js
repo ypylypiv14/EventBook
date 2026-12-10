@@ -3,6 +3,7 @@ const app = express()
 require("dotenv").config()
 
 app.use(express.json())
+app.use(express.static('public'));
 
 const userRoutes = require("./server/routes/user")
 const reservRoutes = require("./server/routes/reservation")

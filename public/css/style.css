@@ -42,8 +42,10 @@ img{
     list-style: none;
 }
 
-.navigation-bar ul li a{
+.navigation-bar ul li a,
+.navigation-bar ul li a:visited {
     text-decoration: none;
+    color: #0a5d60;
 }
 
 i{
@@ -62,8 +64,8 @@ section a{
 }
 
 
-a:hover{
-    color:#6c5c9d;
+.navigation-bar ul li a:hover {
+    color: #6c5c9d;
 }
 
 form{
